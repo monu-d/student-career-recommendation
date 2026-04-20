@@ -3,7 +3,7 @@
  * Handles all communication with backend APIs
  */
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'https://student-career-recommendation.onrender.com/api';
 
 class APIService {
     constructor() {
