@@ -1,0 +1,338 @@
+<!-- Skills Section -->
+<div class="skills-container">
+    <div class="skills-tabs">
+        <div class="tab-btn active" onclick="showSkillTab('technical')">
+            <span>💻 Technical Skills</span>
+        </div>
+        <div class="tab-btn" onclick="showSkillTab('soft')">
+            <span>👥 Soft Skills</span>
+        </div>
+        <div class="tab-btn" onclick="showSkillTab('projects')">
+            <span>📊 Projects</span>
+        </div>
+        <div class="tab-btn" onclick="showSkillTab('certifications')">
+            <span>🏆 Certifications</span>
+        </div>
+    </div>
+
+    <!-- Technical Skills Tab -->
+    <div id="technical-skills" class="skill-tab active">
+        <div class="tab-header">
+            <h2>Technical Skills</h2>
+            <button class="btn-add" onclick="addTechnicalSkill()">
+                ➕ Add Technical Skill
+            </button>
+        </div>
+        
+        <div class="info-form">
+            <div class="form-section">
+                <h3>Programming Languages</h3>
+                <div class="skills-input-grid">
+                    <div class="form-group">
+                        <label for="jsSkill">JavaScript</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="jsSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pythonSkill">Python</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="pythonSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="javaSkill">Java</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="javaSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cppSkill">C++</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="cppSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3>Web Technologies</h3>
+                <div class="skills-input-grid">
+                    <div class="form-group">
+                        <label for="reactSkill">React</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="reactSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="nodeSkill">Node.js</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="nodeSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cssSkill">CSS</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="cssSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="htmlSkill">HTML</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="htmlSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3>Database & Tools</h3>
+                <div class="skills-input-grid">
+                    <div class="form-group">
+                        <label for="sqlSkill">SQL</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="sqlSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="gitSkill">Git</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="gitSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dockerSkill">Docker</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="dockerSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Soft Skills Tab -->
+    <div id="soft-skills" class="skill-tab">
+        <div class="tab-header">
+            <h2>Soft Skills</h2>
+            <button class="btn-add" onclick="addSoftSkill()">
+                ➕ Add Soft Skill
+            </button>
+        </div>
+        
+        <div class="info-form">
+            <div class="form-section">
+                <h3>Communication Skills</h3>
+                <div class="skills-input-grid">
+                    <div class="form-group">
+                        <label for="communicationSkill">Communication</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="communicationSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="presentationSkill">Presentation</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="presentationSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="writingSkill">Writing</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="writingSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3>Teamwork & Leadership</h3>
+                <div class="skills-input-grid">
+                    <div class="form-group">
+                        <label for="teamworkSkill">Teamwork</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="teamworkSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="leadershipSkill">Leadership</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="leadershipSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="problemSolvingSkill">Problem Solving</label>
+                        <div class="skill-input-group">
+                            <input type="number" id="problemSolvingSkill" placeholder="0-100" min="0" max="100">
+                            <span class="skill-percent">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Tab -->
+    <div id="projects-tab" class="skill-tab">
+        <div class="tab-header">
+            <h2>Projects</h2>
+            <button class="btn-add" onclick="addProject()">
+                ➕ Add Project
+            </button>
+        </div>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>E-Commerce Platform</h3>
+                    <span class="project-status completed">Completed</span>
+                </div>
+                <p>Built a full-stack e-commerce platform with React and Node.js, featuring user authentication, payment processing, and inventory management.</p>
+                <div class="project-tech">
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>MongoDB</span>
+                    <span>Stripe API</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">
+                        🔗 Live Demo
+                    </a>
+                    <a href="#" class="project-link">
+                        🐙 GitHub
+                    </a>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Task Management App</h3>
+                    <span class="project-status completed">Completed</span>
+                </div>
+                <p>Developed a collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.</p>
+                <div class="project-tech">
+                    <span>Vue.js</span>
+                    <span>Firebase</span>
+                    <span>Tailwind CSS</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">
+                        🔗 Live Demo
+                    </a>
+                    <a href="#" class="project-link">
+                        🐙 GitHub
+                    </a>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Weather Dashboard</h3>
+                    <span class="project-status in-progress">In Progress</span>
+                </div>
+                <p>Creating an interactive weather dashboard with real-time data, forecasts, and beautiful visualizations using modern web technologies.</p>
+                <div class="project-tech">
+                    <span>JavaScript</span>
+                    <span>Chart.js</span>
+                    <span>Weather API</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link disabled">
+                        🔗 Live Demo
+                    </a>
+                    <a href="#" class="project-link">
+                        🐙 GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certifications Tab -->
+    <div id="certifications-tab" class="skill-tab">
+        <div class="tab-header">
+            <h2>Certifications</h2>
+            <button class="btn-add" onclick="addCertification()">
+                ➕ Add Certification
+            </button>
+        </div>
+        
+        <div class="certifications-grid">
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-info">
+                        <h3>AWS Solutions Architect</h3>
+                        <p class="cert-issuer">Amazon Web Services</p>
+                    </div>
+                </div>
+                <div class="cert-details">
+                    <p class="cert-date">Issued: March 2024</p>
+                    <p class="cert-id">Credential ID: AWS-ASA-123456</p>
+                </div>
+                <div class="cert-actions">
+                    <a href="#" class="btn-view">
+                        🔗 View Certificate
+                    </a>
+                </div>
+            </div>
+            
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-info">
+                        <h3>Google Cloud Developer</h3>
+                        <p class="cert-issuer">Google Cloud Platform</p>
+                    </div>
+                </div>
+                <div class="cert-details">
+                    <p class="cert-date">Issued: January 2024</p>
+                    <p class="cert-id">Credential ID: GCP-DEV-789012</p>
+                </div>
+                <div class="cert-actions">
+                    <a href="#" class="btn-view">
+                        🔗 View Certificate
+                    </a>
+                </div>
+            </div>
+            
+            <div class="certification-card">
+                <div class="cert-header">
+                    <div class="cert-info">
+                        <h3>Azure Fundamentals</h3>
+                        <p class="cert-issuer">Microsoft Azure</p>
+                    </div>
+                </div>
+                <div class="cert-details">
+                    <p class="cert-date">Issued: November 2023</p>
+                    <p class="cert-id">Credential ID: AZ-900-345678</p>
+                </div>
+                <div class="cert-actions">
+                    <a href="#" class="btn-view">
+                        🔗 View Certificate
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; margin-bottom: 40px; width: 100%;">
+        <button onclick="showSection('assessment')" style="background: #4f8ef7; color: white; border: none; padding: 14px 40px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+            Continue to Assessment →
+        </button>
+    </div>
+</div>

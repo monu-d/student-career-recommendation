@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Info - PENGYPATH</title>
+    <link rel="stylesheet" href="../style/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style/dashboard-base.css">
+    <link rel="stylesheet" href="../style/dashboard-student-info.css">
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="app-title">
+                <i class="fas fa-graduation-cap" style="color: #3498db; margin-right: 10px; font-size: 1.5em;"></i>
+                <span class="logo-text">PENGYPATH</span>
+            </div>
+            <div class="user-menu">
+                <div class="user-info">
+                    <i class="fas fa-user-circle" style="font-size: 32px; color: #3498db;"></i>
+                    <span class="user-name">Student</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="single-section">
+        <!-- Student Info Section -->
+        <div class="student-info-container">
+            <div class="info-card">
+                <div class="card-header">
+                    <h2>Student Information</h2>
+                    <div class="header-actions">
+                        <button class="btn-edit" onclick="enableEdit()">
+                            ✏️ Edit
+                        </button>
+                        <button class="btn-save" onclick="saveStudentInfo()">
+                            💾 Save
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="info-grid">
+                        <!-- Personal Information -->
+                        <div class="info-section">
+                            <h3>Personal Information</h3>
+                            <div class="info-row">
+                                <div class="info-item">
+                                    <label>Full Name</label>
+                                    <input type="text" id="studentNameInput" class="info-input" placeholder="Enter your full name" disabled>
+                                </div>
+                                <div class="info-item">
+                                    <label>Email Address</label>
+                                    <input type="email" id="studentEmailInput" class="info-input" placeholder="Enter your email address" disabled>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-item">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="studentPhoneInput" class="info-input" placeholder="Enter your phone number" disabled>
+                                </div>
+                                <div class="info-item">
+                                    <label>Date of Birth</label>
+                                    <input type="date" id="studentDOBInput" class="info-input" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Education Information -->
+                        <div class="info-section">
+                            <h3>Education Information</h3>
+                            <div class="info-row">
+                                <div class="info-item">
+                                    <label>Education Level</label>
+                                    <select id="educationLevel" class="info-input" disabled>
+                                        <option value="">Select Education Level</option>
+                                        <option value="high-school">High School</option>
+                                        <option value="diploma">Diploma</option>
+                                        <option value="bachelors">Bachelor's Degree</option>
+                                        <option value="masters">Master's Degree</option>
+                                        <option value="phd">PhD</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="info-item">
+                                    <label>Passed Out Year</label>
+                                    <input type="number" id="passedOutInput" class="info-input" placeholder="Year of completion" min="1950" max="2030" disabled>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-item">
+                                    <label>Education Gap (Years)</label>
+                                    <input type="number" id="educationGapInput" class="info-input" placeholder="Number of years gap" min="0" max="20" disabled>
+                                </div>
+                                <div class="info-item">
+                                    <label>Field of Study</label>
+                                    <input type="text" id="fieldOfStudyInput" class="info-input" placeholder="e.g. Computer Science" disabled>
+                                </div>
+                            </div>
+                        
+                        <!-- Additional Information -->
+                        <div class="info-section">
+                            <h3>Additional Information</h3>
+                            <div class="info-row">
+                                <div class="info-item full-width">
+                                    <label>Bio / About Me</label>
+                                    <textarea id="bioInput" class="info-input" placeholder="Tell us about yourself..." rows="4" disabled></textarea>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <div class="info-item">
+                                    <label>LinkedIn Profile</label>
+                                    <input type="url" id="linkedInInput" class="info-input" placeholder="https://linkedin.com/in/yourprofile" disabled>
+                                </div>
+                                <div class="info-item">
+                                    <label>Portfolio Website</label>
+                                    <input type="url" id="portfolioInput" class="info-input" placeholder="https://yourportfolio.com" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

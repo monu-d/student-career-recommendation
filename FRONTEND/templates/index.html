@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENGYPATH - AI-Driven Career Path Recommender</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style/index.css">
+    <script src="/js/api.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="app-title">
+                <i class="fas fa-graduation-cap" style="color: #3498db; margin-right: 10px; font-size: 1.8em;"></i>
+                <span class="logo-text">PENGYPATH</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="btn-login">Login</a>
+                <a href="#" class="btn-register">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Find Your Perfect Career Path with AI</h1>
+                    <h2>PENGYPATH Career Guidance System</h2>
+                    <p>Discover your ideal career path through our AI-powered assessment platform. Get personalized recommendations based on your skills, interests, and goals.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn-primary" onclick="openRegisterModal()"><i class="fas fa-rocket" style="margin-right: 8px;"></i>Get Started</a>
+                        <a href="#how-it-works" class="btn-secondary"><i class="fas fa-info-circle" style="margin-right: 8px;"></i>Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="flowchart">
+                        <div class="flowchart-step active">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Explore</div>
+                        </div>
+                        <div class="flowchart-arrow">→</div>
+                        <div class="flowchart-step">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Assessment</div>
+                        </div>
+                        <div class="flowchart-arrow">→</div>
+                        <div class="flowchart-step">
+                            <div class="step-number">3</div>
+                            <div class="step-text">AI Analysis</div>
+                        </div>
+                        <div class="flowchart-arrow">→</div>
+                        <div class="flowchart-step">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Career Path</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2>How PENGYPATH Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Get Started</h3>
+                        <p>Begin your journey with our AI-powered career guidance system</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Complete Assessment</h3>
+                        <p>Answer questions about your skills, projects, and career preferences</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI Analysis</h3>
+                        <p>Our AI analyzes your responses to identify your strengths and potential</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-route"></i>
+                        <h3>Get Recommendations</h3>
+                        <p>Receive personalized career recommendations and a roadmap to success</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose PENGYPATH?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-robot"></i></div>
+                        <h3>AI-Powered</h3>
+                        <p>Advanced artificial intelligence analyzes your profile for accurate recommendations</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-user-cog"></i></div>
+                        <h3>Personalized</h3>
+                        <p>Tailored career paths based on your unique skills, interests, and goals</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Data-Driven</h3>
+                        <p>Recommendations based on comprehensive analysis of market trends and opportunities</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <h3>Career Roadmap</h3>
+                        <p>Step-by-step guidance to help you achieve your career goals</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Skill Development</h3>
+                        <p>Personalized learning paths to develop the skills needed for your chosen career</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Industry Insights</h3>
+                        <p>Get valuable insights into different industries, salary expectations, and growth opportunities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-overlay" onclick="closeLoginModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-brand"><i class="fas fa-graduation-cap" style="margin-right: 10px; color: #3498db;"></i> PENGYPATH</h2>
+                <h3 class="modal-title">Welcome Back</h3>
+                <p class="modal-subtitle">Login to access your dashboard</p>
+            </div>
+            <form id="loginFormSubmit">
+                <div class="form-group">
+                    <label for="loginIdentifier">Username or Email</label>
+                    <div class="input-group">
+                        <input type="text" id="loginIdentifier" name="loginIdentifier" required placeholder="Enter username or email">
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-group">
+                        <input type="password" id="loginPassword" name="loginPassword" required placeholder="Enter password">
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password" onclick="showForgotPassword()">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <div class="register-link">
+                <p>Don't have an account? <a href="#" onclick="switchToRegister()">Register</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-overlay" onclick="closeRegisterModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRegisterModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-brand"><i class="fas fa-graduation-cap" style="margin-right: 10px; color: #3498db;"></i> PENGYPATH</h2>
+                <h3 class="modal-title">Create Account</h3>
+                <p class="modal-subtitle">Join PENGYPATH today</p>
+            </div>
+            <form id="registerFormSubmit">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regFirstName">First Name</label>
+                        <div class="input-group">
+                            <input type="text" id="regFirstName" name="firstname" required placeholder="First name">
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regLastName">Last Name</label>
+                        <div class="input-group">
+                            <input type="text" id="regLastName" name="lastname" required placeholder="Last name">
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <div class="input-group">
+                        <input type="text" id="regUsername" name="username" required placeholder="Choose a username">
+                        <i class="fas fa-at input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <div class="input-group">
+                        <input type="email" id="regEmail" name="email" required placeholder="Enter your email">
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+                    <button type="button" class="verify-btn" onclick="sendOTP()">Send OTP</button>
+                </div>
+                <div class="form-group" id="otpGroup" style="display: none;">
+                    <label for="regOtp">Enter OTP</label>
+                    <div class="input-group">
+                        <input type="text" id="regOtp" name="otp" placeholder="Enter OTP sent to your email">
+                        <i class="fas fa-key input-icon"></i>
+                    </div>
+                    <button type="button" class="verify-btn" onclick="verifyEnteredOTP()">Verify OTP</button>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Phone</label>
+                    <div class="input-group">
+                        <input type="tel" id="regPhone" name="phone" required placeholder="Enter your phone number">
+                        <i class="fas fa-phone input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <div class="input-group">
+                        <input type="password" id="regPassword" name="password" required placeholder="Create a password">
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <div class="input-group">
+                        <input type="password" id="regConfirmPassword" name="confirm_password" required placeholder="Confirm your password">
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="regTerms" required> I agree to the <a href="#" style="color: #3498db;">Terms and Conditions</a>
+                    </label>
+                </div>
+                <button type="submit" class="login-btn">Register</button>
+            </form>
+            <div class="register-link">
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-overlay" onclick="closeForgotPasswordModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeForgotPasswordModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-brand"><i class="fas fa-graduation-cap" style="margin-right: 10px; color: #3498db;"></i> PENGYPATH</h2>
+                <h3 class="modal-title">Forgot Password</h3>
+                <p class="modal-subtitle">Enter your email to reset your password</p>
+            </div>
+            <form id="forgotPasswordFormSubmit">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <div class="input-group">
+                        <input type="email" id="forgotEmail" name="email" required placeholder="Enter your email address">
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Send Reset Link</button>
+            </form>
+            <div class="register-link">
+                <p>Remember your password? <a href="#" onclick="closeForgotPasswordModal(); openLoginModal()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Track which email has been OTP-verified in the current session
+        let otpVerifiedEmail = null;
+        let lastOtpEmail = null;
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchToRegister() {
+            closeLoginModal();
+            openRegisterModal();
+        }
+
+        function switchToLogin() {
+            closeRegisterModal();
+            openLoginModal();
+        }
+
+        // Add click handlers to header buttons
+        document.querySelector('.btn-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            openLoginModal();
+        });
+
+        document.querySelector('.btn-register').addEventListener('click', function(e) {
+            e.preventDefault();
+            openRegisterModal();
+        });
+
+        // Handle login form submission
+        document.getElementById('loginFormSubmit').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const loginIdentifier = document.getElementById('loginIdentifier').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const response = await api.login(loginIdentifier, password);
+                
+                if (response.success) {
+                    showNotification('Login successful! Redirecting to dashboard...', 'success');
+                    setTimeout(() => {
+                        closeLoginModal();
+                        window.location.href = '/dashboard';
+                    }, 1000);
+                } else {
+                    showNotification(response.message || 'Login failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Login failed. Please try again.', 'error');
+            }
+        });
+
+        // Handle register form submission
+        document.getElementById('registerFormSubmit').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const termsChecked = document.getElementById('regTerms').checked;
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            // Validate terms checkbox
+            if (!termsChecked) {
+                showNotification('Please accept the Terms and Conditions', 'error');
+                return;
+            }
+            
+            const userData = {
+                username: document.getElementById('regUsername').value,
+                firstname: document.getElementById('regFirstName').value,
+                lastname: document.getElementById('regLastName').value,
+                email: document.getElementById('regEmail').value,
+                phone: document.getElementById('regPhone').value,
+                password: password
+            };
+
+            // Enforce OTP verification before registration
+            if (!otpVerifiedEmail || otpVerifiedEmail !== userData.email) {
+                showNotification('Please verify the OTP sent to this email before registering', 'error');
+                return;
+            }
+            
+            try {
+                const response = await api.register(userData);
+                
+                if (response.success) {
+                    showNotification('Registration successful! Please login.', 'success');
+                    closeRegisterModal();
+                    setTimeout(() => {
+                        openLoginModal();
+                    }, 500);
+                } else {
+                    showNotification(response.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Registration failed. Please try again.', 'error');
+            }
+        });
+
+        // Send OTP
+        async function sendOTP() {
+            const email = document.getElementById('regEmail').value;
+            
+            if (!email) {
+                showNotification('Please enter your email first', 'error');
+                return;
+            }
+            
+            try {
+                const response = await api.sendOTP(email);
+                
+                if (response.success) {
+                    lastOtpEmail = email;
+                    // Reset previous verification flag
+                    otpVerifiedEmail = null;
+                    document.getElementById('otpGroup').style.display = 'block';
+                    document.getElementById('regOtp').value = '';
+                    showNotification('OTP sent to your email. Enter it below to verify.', 'success');
+                } else {
+                    showNotification(response.message || 'Failed to send OTP', 'error');
+                }
+            } catch (error) {
+                showNotification('Failed to send OTP', 'error');
+            }
+        }
+
+        // Verify OTP from inline input
+        async function verifyEnteredOTP() {
+            const email = document.getElementById('regEmail').value;
+            const otp = document.getElementById('regOtp').value;
+
+            if (!email) {
+                showNotification('Please enter your email first', 'error');
+                return;
+            }
+
+            if (!otp) {
+                showNotification('Please enter the OTP', 'error');
+                return;
+            }
+
+            try {
+                const verifyResp = await api.verifyOTP(email, otp);
+                if (verifyResp.success) {
+                    otpVerifiedEmail = email;
+                    showNotification('OTP verified! You can now complete registration.', 'success');
+                } else {
+                    showNotification(verifyResp.message || 'Invalid OTP. Please try again.', 'error');
+                }
+            } catch (error) {
+                showNotification('Failed to verify OTP', 'error');
+            }
+        }
+
+        // Show forgot password
+        function showForgotPassword() {
+            openForgotPasswordModal();
+        }
+
+        // Handle forgot password form submission
+        document.getElementById('forgotPasswordFormSubmit').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('forgotEmail').value;
+            
+            try {
+                const response = await api.forgotPassword(email);
+                
+                if (response.success) {
+                    showNotification('Password reset link sent to your email', 'success');
+                    closeForgotPasswordModal();
+                } else {
+                    showNotification(response.message || 'Failed to send reset link', 'error');
+                }
+            } catch (error) {
+                showNotification('Failed to send reset link', 'error');
+            }
+        });
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span class="notification-icon">${getNotificationIcon(type)}</span>
+                <span class="notification-message">${message}</span>
+                <span class="notification-close">&times;</span>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${getNotificationColor(type)};
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 300px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+            
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.remove();
+            });
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+            return icons[type] || icons.info;
+        }
+
+        function getNotificationColor(type) {
+            const colors = {
+                success: '#27ae60',
+                error: '#e74c3c',
+                warning: '#f39c12',
+                info: '#3498db'
+            };
+            return colors[type] || colors.info;
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                // ignore placeholder links like "#"
+                if (!href || href === '#') {
+                    return;
+                }
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

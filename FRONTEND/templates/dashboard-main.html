@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PENGYPATH</title>
+    <link rel="stylesheet" href="/style/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style/dashboard-base.css">
+    <link rel="stylesheet" href="/style/dashboard-overview.css">
+    <link rel="stylesheet" href="/style/dashboard-student-info.css">
+    <link rel="stylesheet" href="/style/dashboard-skills.css">
+    <link rel="stylesheet" href="/style/dashboard-assessment.css">
+    <link rel="stylesheet" href="/style/dashboard-roadmap.css">
+    <link rel="stylesheet" href="/style/dashboard-recommendation.css">
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="app-title">
+                <i class="fas fa-graduation-cap" style="color: #3498db; margin-right: 10px; font-size: 1.5em;"></i>
+                <span class="logo-text">PENGYPATH</span>
+            </div>
+                        <div class="user-menu">
+                <div class="user-info">
+                    <i class="fas fa-user-circle" style="font-size: 32px; color: #3498db;"></i>
+                    <span class="user-name">Guest User</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="showSection('overview', event)">
+                    <i class="fas fa-home" style="margin-right: 12px; width: 20px; text-align: center;"></i>
+                    <span>Home</span>
+                </div>
+                <div class="nav-item" onclick="showSection('student-info', event)">
+                    <i class="fas fa-user" style="margin-right: 12px; width: 20px; text-align: center;"></i>
+                    <span>Student Info</span>
+                </div>
+                <div class="nav-item" onclick="showSection('skills', event)">
+                    <i class="fas fa-cogs" style="margin-right: 12px; width: 20px; text-align: center;"></i>
+                    <span>Skills</span>
+                </div>
+                <div class="nav-item" onclick="showSection('assessment', event)">
+                    <i class="fas fa-file-alt" style="margin-right: 12px; width: 20px; text-align: center;"></i>
+                    <span>Assessment</span>
+                </div>
+                <div class="nav-item" onclick="showSection('recommendation', event)">
+                    <i class="fas fa-lightbulb" style="margin-right: 12px; width: 20px; text-align: center;"></i>
+                    <span>Recommendation</span>
+                </div>
+                <div class="nav-item" onclick="showSection('roadmap', event)">
+                    <i class="fas fa-route" style="margin-right: 12px; width: 20px; text-align: center;"></i>
+                    <span>Roadmap</span>
+                </div>
+                <div class="nav-item logout-item" onclick="logout()" style="margin-top: auto; border-top: 1px solid #333;">
+                    <i class="fas fa-sign-out-alt" style="margin-right: 12px; width: 20px; text-align: center;"></i>
+                    <span>Logout</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="content-area">
+            <!-- Overview Section -->
+            <div id="overview" class="content-section active">
+                <div class="section-header">
+                    <h1><i class="fas fa-home"></i> Home</h1>
+                    <p>Master these essential skills to excel in your professional journey</p>
+                </div>
+
+                <!-- Technical Skills Section -->
+                <div class="skill-category">
+                    <h2 class="category-title">Technical Skills</h2>
+                    <div class="requirements-grid">
+                        <div class="requirement-box">
+                            <h4><a href="https://www.codewithharry.com/notes" target="_blank" style="color: #3498db; text-decoration: none;"><i class="fas fa-book" style="margin-right: 8px;"></i>Learn Fundamentals</a></h4>
+                            <p>Master programming basics, data structures, and algorithms</p>
+                        </div>
+                        <div class="requirement-box">
+                            <h4><a href="https://leetcode.com/problemset/" target="_blank" style="color: #3498db; text-decoration: none;"><i class="fas fa-calendar-check" style="margin-right: 8px;"></i>Practice Daily</a></h4>
+                            <p>Solve coding problems on LeetCode, HackerRank daily</p>
+                        </div>
+                        <div class="requirement-box">
+                            <h4><a href="https://www.codechef.com/practice" target="_blank" style="color: #3498db; text-decoration: none;"><i class="fas fa-hammer" style="margin-right: 8px;"></i>Build Projects</a></h4>
+                            <p>Create real-world applications to apply your knowledge</p>
+                        </div>
+                        <div class="requirement-box" onclick="showStayUpdatedPopup()" style="cursor: pointer;">
+                            <h4 style="color: #3498db;"><i class="fas fa-sync-alt" style="margin-right: 8px; color: #3498db;"></i>Stay Updated</h4>
+                            <p>Learn new frameworks, tools, and technologies regularly</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills Section -->
+                <div class="skill-category">
+                    <h2 class="category-title">Soft Skills</h2>
+                    <div class="requirements-grid">
+                        <div class="requirement-box" onclick="window.open('https://preply.com/en/language-tests/english?campaignid=590149159&network=o&adgroupid=1142394333388757&keyword=preply.com&matchtype=b&creative=&targetid=kwd-2323199350741011&placement=&loc_physical_ms=1647&device=c&hsa_acc=6909028442&hsa_cam=590149159&hsa_grp=1142394333388757&hsa_ad=&hsa_src=o&hsa_tgt=kwd-2323199350741011&hsa_kw=preply.com&hsa_mt=b&hsa_net=adwords&hsa_ver=3&msclkid=c6d9bb57e25f118b5d52d299a9e7890d&utm_source=bing&utm_medium=cpc&utm_campaign=stu_dis_pro_all_0_eng_xx_multiplesub_pmax_0&utm_term=preply.com&utm_content=Generic%20Language%20learning%202', '_blank')" style="cursor: pointer;">
+                            <h4 style="color: #3498db;"><i class="fas fa-comments" style="margin-right: 8px;"></i>Communication</h4>
+                            <p>Practice clear verbal and written communication</p>
+                        </div>
+                        <div class="requirement-box" onclick="window.open('https://onlineexammaker.com/kb/30-teamwork-quiz-questions-and-answers/', '_blank')" style="cursor: pointer;">
+                            <h4 style="color: #3498db;"><i class="fas fa-users" style="margin-right: 8px;"></i>Teamwork</h4>
+                            <p>Collaborate effectively in group projects and discussions</p>
+                        </div>
+                        <div class="requirement-box" onclick="window.open('https://app.testdome.com/screening/challenge/259', '_blank')" style="cursor: pointer;">
+                            <h4 style="color: #3498db;"><i class="fas fa-brain" style="margin-right: 8px;"></i>Problem Solving</h4>
+                            <p>Develop critical thinking and analytical abilities</p>
+                        </div>
+                        <div class="requirement-box" onclick="window.open('https://www.torrens.edu.au/stories/blog/employability/7-tips-to-build-strong-interpersonal-relationships', '_blank')" style="cursor: pointer;">
+                            <h4 style="color: #3498db;"><i class="fas fa-adjust" style="margin-right: 8px;"></i>Adaptability</h4>
+                            <p>Embrace change and learn from feedback quickly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Info Section -->
+            <div id="student-info" class="content-section">
+                <div class="student-info-header">
+                    <h1><i class="fas fa-user-graduate"></i> Student Information</h1>
+                    <p>Please provide your personal and educational details to help us personalize your career guidance</p>
+                </div>
+                <div class="student-info-container">
+                    <div class="student-form-card">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="studentNameInput" class="info-input" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="studentEmailInput" class="info-input" placeholder="Enter your email">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="studentPhoneInput" class="info-input" placeholder="Enter your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" id="studentDOBInput" class="info-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Education Level</label>
+                                <select id="educationLevel" class="info-input">
+                                    <option value="">Select Education Level</option>
+                                    <option value="high-school">High School</option>
+                                    <option value="diploma">Diploma</option>
+                                    <option value="bachelors">Bachelor's Degree</option>
+                                    <option value="masters">Master's Degree</option>
+                                    <option value="phd">PhD</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Field of Study</label>
+                                <input type="text" id="fieldOfStudyInput" class="info-input" placeholder="e.g. Computer Science">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Graduation Year</label>
+                                <input type="number" id="passedOutInput" class="info-input" placeholder="Year of graduation" min="1950" max="2030">
+                            </div>
+                            <div class="form-group">
+                                <label>Education Gap (Years)</label>
+                                <input type="number" id="educationGapInput" class="info-input" placeholder="Number of years gap" min="0" max="20">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn-save-info" onclick="saveStudentInfo()">
+                                <i class="fas fa-save"></i> Save Information
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div id="skills" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-cogs"></i> Skills & Projects</h1>
+                    <p>Manage your technical skills, soft skills, projects, and certifications</p>
+                </div>
+                <div class="projects-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px;">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-cogs"></i> Technical Skills</h3>
+                        </div>
+                        <div class="project-tech" id="technicalSkillsList">
+                            <span><input type="checkbox" id="tech-Python"> <label for="tech-Python">Python</label></span>
+                            <span><input type="checkbox" id="tech-MySQL"> <label for="tech-MySQL">MySQL</label></span>
+                            <span><input type="checkbox" id="tech-Cloud Computing"> <label for="tech-Cloud Computing">Cloud Computing</label></span>
+                        </div>
+                        <div class="add-skill-form">
+                            <input type="text" id="newTechnicalSkill" placeholder="Add a skill...">
+                            <button onclick="addSkill('technical')"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-users"></i> Soft Skills</h3>
+                        </div>
+                        <div class="project-tech" id="softSkillsList">
+                            <span><input type="checkbox" id="soft-Communication"> <label for="soft-Communication">Communication</label></span>
+                            <span><input type="checkbox" id="soft-Teamwork"> <label for="soft-Teamwork">Teamwork</label></span>
+                            <span><input type="checkbox" id="soft-Adaptability"> <label for="soft-Adaptability">Adaptability</label></span>
+                        </div>
+                        <div class="add-skill-form">
+                            <input type="text" id="newSoftSkill" placeholder="Add a skill...">
+                            <button onclick="addSkill('soft')"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Projects Section -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-folder-open"></i> Projects</h3>
+                        </div>
+                        <div class="add-skill-form">
+                            <input type="text" id="newProjectTitle" placeholder="Enter project title..." onkeypress="handleProjectTitleKeyPress(event)">
+                            <button onclick="openProjectModal()"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div id="projectsList" style="margin-top: 15px;"></div>
+                    </div>
+
+                    <!-- Certifications Section -->
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                        </div>
+                        <div class="add-skill-form">
+                            <input type="text" id="newCertificationTitle" placeholder="Enter certification name..." onkeypress="handleCertificationKeyPress(event)">
+                            <button onclick="addCertification()"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div id="certificationsList" style="margin-top: 15px;"></div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px; margin-bottom: 40px; width: 100%;">
+                    <button onclick="showSection('assessment')" style="background: #4f8ef7; color: white; border: none; padding: 14px 40px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+                        Continue to Career Path →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Assessment Section -->
+            <div id="assessment" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-file-alt"></i> Assessment</h1>
+                    <p>Complete your assessment to get personalized feedback and recommendations</p>
+                </div>
+                <div id="careerPathContent">
+                    <!-- Career Path Analyzer content will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Recommendation Section -->
+            <div id="recommendation" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-lightbulb"></i> Career Recommendations</h1>
+                    <p>AI-powered career paths based on your profile</p>
+                </div>
+                <div id="career-cards-container" class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-info">
+                            <h3>Software Developer</h3>
+                            <p class="stat-value">95%</p>
+                            <span class="stat-label">Match Score</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3>Data Analyst</h3>
+                            <p class="stat-value">88%</p>
+                            <span class="stat-label">Match Score</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎨</div>
+                        <div class="stat-info">
+                            <h3>UI/UX Designer</h3>
+                            <p class="stat-value">82%</p>
+                            <span class="stat-label">Match Score</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roadmap Section -->
+            <div id="roadmap" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-route"></i> Your Career Roadmap</h1>
+                    <p>Step-by-step guide to achieve your career goals</p>
+                </div>
+                <div class="recent-activity">
+                    <h2>Learning Path</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">1️⃣</div>
+                            <div class="activity-content">
+                                <p class="activity-title">Complete Technical Skills</p>
+                                <p class="activity-time">Master programming languages</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">2️⃣</div>
+                            <div class="activity-content">
+                                <p class="activity-title">Build Portfolio Projects</p>
+                                <p class="activity-time">Create 3-5 showcase projects</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">3️⃣</div>
+                            <div class="activity-content">
+                                <p class="activity-title">Get Certified</p>
+                                <p class="activity-time">Earn industry certifications</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Stay Updated Modal -->
+    <div id="stayUpdatedModal" class="modal">
+        <div class="modal-overlay" onclick="closeStayUpdatedModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeStayUpdatedModal()">&times;</button>
+            <div class="modal-header">
+                <div class="stay-updated-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h2 class="modal-title">Stay Updated</h2>
+                <p class="modal-subtitle">Keep updated to all the technologies and rate yourself</p>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p style="margin-bottom: 20px;">
+                    <i class="fas fa-chart-line" style="color: #3498db; margin-right: 8px;"></i>
+                    Track your progress and succeed in the <strong style="color: #3498db;">PENGYPATH</strong> career described roles
+                </p>
+                <div style="background: #1a1f2e; border-radius: 8px; padding: 20px; margin-top: 20px; border: 1px solid #2d3648;">
+                    <h4 style="color: #ffffff; margin-bottom: 15px;">
+                        <i class="fas fa-lightbulb" style="color: #3498db; margin-right: 8px;"></i>Key Benefits
+                    </h4>
+                    <ul style="list-style: none; padding: 0; color: #aaaaaa; text-align: left;">
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check" style="color: #27ae60; margin-right: 8px;"></i>Stay current with latest technologies</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check" style="color: #27ae60; margin-right: 8px;"></i>Rate your skills regularly</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check" style="color: #27ae60; margin-right: 8px;"></i>Follow career path recommendations</li>
+                        <li><i class="fas fa-check" style="color: #27ae60; margin-right: 8px;"></i>Achieve success in your chosen role</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn" onclick="closeStayUpdatedModal()">
+                    <i class="fas fa-thumbs-up" style="margin-right: 8px;"></i>Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-overlay" onclick="closeProjectModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProjectModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2 class="modal-title">Add Project Details</h2>
+                <p class="modal-subtitle" id="projectModalSubtitle">Project: </p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="field-label">Tools Used <span class="label-hint">(comma separated)</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-search input-icon"></i>
+                        <input type="text" id="projectTools" placeholder="Enter tools used (comma separated)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Project Description</label>
+                    <textarea id="projectDescription" placeholder="Enter project description" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeProjectModal()">Cancel</button>
+                <button class="btn-save" onclick="saveProject()">Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certification Details Modal -->
+    <div id="certificationModal" class="modal">
+        <div class="modal-overlay" onclick="closeCertificationModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCertificationModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2 class="modal-title">Add Certification Details</h2>
+                <p class="modal-subtitle" id="certificationModalSubtitle">Certification: </p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="field-label">Issuing Organization</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-building input-icon"></i>
+                        <input type="text" id="certificationIssuer" placeholder="Enter issuing organization">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Date Obtained</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar input-icon"></i>
+                        <input type="date" id="certificationDate">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Certificate ID/URL</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-link input-icon"></i>
+                        <input type="text" id="certificationUrl" placeholder="Enter certificate ID or verification URL">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeCertificationModal()">Cancel</button>
+                <button class="btn-save" onclick="saveCertification()">Save Certification</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-overlay" onclick="closeProfileModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProfileModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="profile-avatar-large">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2 class="modal-title">My Profile</h2>
+                <p class="modal-subtitle" id="profileUsername">User</p>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info-grid">
+                    <div class="profile-info-item">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <p id="profileEmail">user@example.com</p>
+                    </div>
+                    <div class="profile-info-item">
+                        <label><i class="fas fa-calendar"></i> Joined</label>
+                        <p>April 2025</p>
+                    </div>
+                    <div class="profile-info-item">
+                        <label><i class="fas fa-trophy"></i> Completed Assessments</label>
+                        <p>4</p>
+                    </div>
+                    <div class="profile-info-item">
+                        <label><i class="fas fa-certificate"></i> Certifications</label>
+                        <p id="profileCertCount">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeProfileModal()">Close</button>
+                <button class="btn-save" onclick="closeProfileModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-overlay" onclick="closeSettingsModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSettingsModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="settings-icon-large">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h2 class="modal-title">Settings</h2>
+                <p class="modal-subtitle">Manage your preferences</p>
+            </div>
+            <div class="modal-body">
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-moon"></i>
+                            <span>Dark Mode</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-lock"></i>
+                            <span>Privacy Mode</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <i class="fas fa-language"></i>
+                            <span>Language</span>
+                        </div>
+                        <select class="setting-select">
+                            <option>English</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeSettingsModal()">Cancel</button>
+                <button class="btn-save" onclick="saveSettings()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple user display - no authentication required
+        const userName = 'Guest User';
+        const userEmail = 'guest@pengypath.com';
+
+        // Project Modal Functions
+        function handleProjectTitleKeyPress(event) {
+            if (event.key === 'Enter') {
+                openProjectModal();
+            }
+        }
+
+        function openProjectModal() {
+            const titleInput = document.getElementById('newProjectTitle');
+            const title = titleInput.value.trim();
+            
+            if (!title) {
+                showNotification('Please enter a project title first', 'error');
+                return;
+            }
+            
+            document.getElementById('projectModalSubtitle').textContent = `Project: ${title}`;
+            document.getElementById('projectModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            // Clear fields
+            document.getElementById('projectTools').value = '';
+            document.getElementById('projectDescription').value = '';
+        }
+
+        let projectIdCounter = 0;
+
+        function saveProject() {
+            const title = document.getElementById('newProjectTitle').value.trim();
+            const tools = document.getElementById('projectTools').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            
+            if (!tools || !description) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            projectIdCounter++;
+            const projectId = `modal-project-${projectIdCounter}`;
+            
+            // Create project display
+            const projectsList = document.getElementById('projectsList');
+            const projectDiv = document.createElement('div');
+            projectDiv.className = 'project-item';
+            projectDiv.setAttribute('data-project-id', projectId);
+            projectDiv.style.cssText = 'background: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 15px; margin-bottom: 10px; position: relative;';
+            projectDiv.innerHTML = `
+                <button class="delete-project-item" onclick="deleteModalProject('${projectId}')" title="Delete project">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <h4>${title}</h4>
+                <p class="tools-line"><strong>Tools:</strong> ${tools}</p>
+                <p class="description">${description}</p>
+            `;
+            projectsList.appendChild(projectDiv);
+            
+            // Clear title input and close modal
+            document.getElementById('newProjectTitle').value = '';
+            closeProjectModal();
+            
+            showNotification('Project added successfully!', 'success');
+        }
+
+        function deleteModalProject(projectId) {
+            const project = document.querySelector(`[data-project-id="${projectId}"]`);
+            if (project) {
+                project.remove();
+                showNotification('Project deleted', 'info');
+            }
+        }
+
+        // Certification Modal Functions
+        function openCertificationModal(certificationTitle) {
+            document.getElementById('certificationModalSubtitle').textContent = `Certification: ${certificationTitle}`;
+            document.getElementById('certificationModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertificationModal() {
+            document.getElementById('certificationModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            // Clear fields
+            document.getElementById('certificationIssuer').value = '';
+            document.getElementById('certificationDate').value = '';
+            document.getElementById('certificationUrl').value = '';
+        }
+
+        function saveCertification() {
+            const title = document.getElementById('newCertificationTitle').value.trim();
+            const issuer = document.getElementById('certificationIssuer').value.trim();
+            const date = document.getElementById('certificationDate').value;
+            const url = document.getElementById('certificationUrl').value.trim();
+            
+            if (!issuer || !date) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            certificationCount++;
+            const certificationsList = document.getElementById('certificationsList');
+            const newCertification = document.createElement('div');
+            newCertification.className = 'certification-card';
+            newCertification.setAttribute('data-certification-id', certificationCount);
+            
+            newCertification.innerHTML = `
+                <div class="cert-header">
+                    <h4>${title}</h4>
+                    <button class="delete-certification-btn" onclick="deleteCertification(${certificationCount})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="cert-content">
+                    <div class="form-group">
+                        <label>Issuing Organization</label>
+                        <div class="cert-info">${issuer}</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date Obtained</label>
+                        <div class="cert-info">${date}</div>
+                    </div>
+                    ${url ? `<div class="form-group">
+                        <label>Certificate ID/URL</label>
+                        <div class="cert-info">${url}</div>
+                    </div>` : ''}
+                </div>
+            `;
+            
+            certificationsList.appendChild(newCertification);
+            closeCertificationModal();
+            
+            showNotification('Certification added successfully!', 'success');
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Display static user info
+            const userData = {
+                name: 'Guest User',
+                email: 'guest@pengypath.com'
+            };
+            
+            // Redirect to login if not logged in
+            if (!isLoggedIn) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update user name in dashboard
+            const userNameElement = document.getElementById('userName');
+            if (userNameElement) {
+                userNameElement.textContent = userData.name;
+            }
+            
+            // Load Career Path Analyzer content
+            loadCareerPathAnalyzerContent();
+            
+            // Load all section content
+            loadAllSections();
+            
+            // Load data
+            loadStudentInfo();
+            loadTechnicalSkills();
+            loadSoftSkills();
+            loadSkills();
+            
+            // Show welcome message
+            showNotification(`Welcome back, ${userData.name}!`, 'success');
+        });
+
+        // Load all section content from separate files
+        async function loadAllSections() {
+            // Static content loading - no server required
+            console.log('Dashboard sections loaded statically');
+        }
+
+        // Load student info with default values
+        function loadStudentInfo() {
+            // Set default values for demo
+            const studentInfo = {
+                name: 'Guest User',
+                email: 'guest@pengypath.com',
+                phone: '+1 234 567 8900',
+                dob: '2000-01-01',
+                educationLevel: 'bachelors',
+                passedOut: '2022',
+                educationGap: '0',
+                fieldOfStudy: 'Computer Science'
+            };
+            
+            // Populate form fields
+            if (studentInfo.name) document.getElementById('studentNameInput').value = studentInfo.name;
+            if (studentInfo.email) document.getElementById('studentEmailInput').value = studentInfo.email;
+            if (studentInfo.phone) document.getElementById('studentPhoneInput').value = studentInfo.phone;
+            if (studentInfo.dob) document.getElementById('studentDOBInput').value = studentInfo.dob;
+            if (studentInfo.educationLevel) document.getElementById('educationLevel').value = studentInfo.educationLevel;
+            if (studentInfo.passedOut) document.getElementById('passedOutInput').value = studentInfo.passedOut;
+            if (studentInfo.educationGap) document.getElementById('educationGapInput').value = studentInfo.educationGap;
+            if (studentInfo.fieldOfStudy) document.getElementById('fieldOfStudyInput').value = studentInfo.fieldOfStudy;
+            if (studentInfo.jobTitle) document.getElementById('jobTitleInput').value = studentInfo.jobTitle;
+            if (studentInfo.company) document.getElementById('companyInput').value = studentInfo.company;
+            if (studentInfo.location) document.getElementById('locationInput').value = studentInfo.location;
+            if (studentInfo.bio) document.getElementById('bioInput').value = studentInfo.bio;
+            if (studentInfo.linkedIn) document.getElementById('linkedInInput').value = studentInfo.linkedIn;
+            if (studentInfo.portfolio) document.getElementById('portfolioInput').value = studentInfo.portfolio;
+        }
+
+        // Use API-backed handlers from main.js when available
+        if (typeof window.enableEdit !== 'function') {
+            // Enable edit mode
+            function enableEdit() {
+                const inputs = document.querySelectorAll('.info-input');
+                inputs.forEach(input => {
+                    input.disabled = false;
+                });
+                showNotification('Edit mode enabled. Make your changes and click Save.', 'info');
+            }
+        }
+
+        // Save student info (legacy fallback). main.js supplies the real API call.
+        if (typeof window.saveStudentInfo !== 'function') {
+            function saveStudentInfo() {
+                const studentInfo = {
+                    name: document.getElementById('studentNameInput').value,
+                    email: document.getElementById('studentEmailInput').value,
+                    phone: document.getElementById('studentPhoneInput').value,
+                    dob: document.getElementById('studentDOBInput').value,
+                    educationLevel: document.getElementById('educationLevel').value,
+                    passedOut: document.getElementById('passedOutInput').value,
+                    educationGap: document.getElementById('educationGapInput').value,
+                    fieldOfStudy: document.getElementById('fieldOfStudyInput').value,
+                    experience: document.getElementById('experienceInput').value,
+                    jobTitle: document.getElementById('jobTitleInput').value,
+                    company: document.getElementById('companyInput').value,
+                    location: document.getElementById('locationInput').value,
+                    savedAt: new Date().toISOString()
+                };
+                
+                localStorage.setItem('studentInfo', JSON.stringify(studentInfo));
+                
+                const inputs = document.querySelectorAll('.info-input');
+                inputs.forEach(input => {
+                    input.disabled = true;
+                });
+                
+                showNotification('Student information saved successfully!', 'success');
+            }
+        }
+
+        // Reset student info form
+        function resetStudentInfo() {
+            if (confirm('Are you sure you want to reset all fields?')) {
+                // Clear all skill inputs
+                document.getElementById('studentNameInput').value = '';
+                document.getElementById('studentEmailInput').value = '';
+                document.getElementById('studentPhoneInput').value = '';
+                document.getElementById('educationLevel').value = '';
+                document.getElementById('passedOutInput').value = '';
+                document.getElementById('educationGapInput').value = '';
+                document.getElementById('experienceInput').value = '';
+                
+                showNotification('Form reset successfully!', 'info');
+            }
+        }
+
+        // Load technical skills from localStorage
+        function loadTechnicalSkills() {
+            const technicalSkills = JSON.parse(localStorage.getItem('technicalSkills')) || {};
+            
+            // Load programming languages
+            if (technicalSkills.programming) {
+                document.getElementById('jsSkill').value = technicalSkills.programming.javascript || '';
+                document.getElementById('pythonSkill').value = technicalSkills.programming.python || '';
+                document.getElementById('javaSkill').value = technicalSkills.programming.java || '';
+                document.getElementById('cppSkill').value = technicalSkills.programming.cpp || '';
+            }
+            
+            // Load web technologies
+            if (technicalSkills.webTechnologies) {
+                document.getElementById('reactSkill').value = technicalSkills.webTechnologies.react || '';
+                document.getElementById('nodeSkill').value = technicalSkills.webTechnologies.node || '';
+                document.getElementById('cssSkill').value = technicalSkills.webTechnologies.css || '';
+                document.getElementById('htmlSkill').value = technicalSkills.webTechnologies.html || '';
+            }
+            
+            // Load database & tools
+            if (technicalSkills.databaseTools) {
+                document.getElementById('sqlSkill').value = technicalSkills.databaseTools.sql || '';
+                document.getElementById('gitSkill').value = technicalSkills.databaseTools.git || '';
+                document.getElementById('dockerSkill').value = technicalSkills.databaseTools.docker || '';
+            }
+        }
+
+        // Save technical skills to localStorage
+        function saveTechnicalSkills() {
+            const technicalSkills = {
+                programming: {
+                    javascript: document.getElementById('jsSkill').value,
+                    python: document.getElementById('pythonSkill').value,
+                    java: document.getElementById('javaSkill').value,
+                    cpp: document.getElementById('cppSkill').value
+                },
+                webTechnologies: {
+                    react: document.getElementById('reactSkill').value,
+                    node: document.getElementById('nodeSkill').value,
+                    css: document.getElementById('cssSkill').value,
+                    html: document.getElementById('htmlSkill').value
+                },
+                databaseTools: {
+                    sql: document.getElementById('sqlSkill').value,
+                    git: document.getElementById('gitSkill').value,
+                    docker: document.getElementById('dockerSkill').value
+                },
+                savedAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('technicalSkills', JSON.stringify(technicalSkills));
+            
+            // Show success message
+            showNotification('Technical skills saved successfully!', 'success');
+        }
+
+        // Reset technical skills form
+        function resetTechnicalSkills() {
+            if (confirm('Are you sure you want to reset all technical skills?')) {
+                // Clear all skill inputs
+                document.getElementById('jsSkill').value = '';
+                document.getElementById('pythonSkill').value = '';
+                document.getElementById('javaSkill').value = '';
+                document.getElementById('cppSkill').value = '';
+                document.getElementById('reactSkill').value = '';
+                document.getElementById('nodeSkill').value = '';
+                document.getElementById('cssSkill').value = '';
+                document.getElementById('htmlSkill').value = '';
+                document.getElementById('sqlSkill').value = '';
+                document.getElementById('gitSkill').value = '';
+                document.getElementById('dockerSkill').value = '';
+                
+                showNotification('Technical skills reset successfully!', 'info');
+            }
+        }
+
+        // Load soft skills from localStorage
+        function loadSoftSkills() {
+            const softSkills = JSON.parse(localStorage.getItem('softSkills')) || {};
+            
+            // Load communication skills
+            if (softSkills.communication) {
+                document.getElementById('communicationSkill').value = softSkills.communication.communication || '';
+                document.getElementById('presentationSkill').value = softSkills.communication.presentation || '';
+                document.getElementById('writingSkill').value = softSkills.communication.writing || '';
+            }
+            
+            // Load teamwork & leadership skills
+            if (softSkills.teamworkLeadership) {
+                document.getElementById('teamworkSkill').value = softSkills.teamworkLeadership.teamwork || '';
+                document.getElementById('leadershipSkill').value = softSkills.teamworkLeadership.leadership || '';
+                document.getElementById('problemSolvingSkill').value = softSkills.teamworkLeadership.problemSolving || '';
+            }
+        }
+
+        // Save soft skills to localStorage
+        function saveSoftSkills() {
+            const softSkills = {
+                communication: {
+                    communication: document.getElementById('communicationSkill').value,
+                    presentation: document.getElementById('presentationSkill').value,
+                    writing: document.getElementById('writingSkill').value
+                },
+                teamworkLeadership: {
+                    teamwork: document.getElementById('teamworkSkill').value,
+                    leadership: document.getElementById('leadershipSkill').value,
+                    problemSolving: document.getElementById('problemSolvingSkill').value
+                },
+                savedAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('softSkills', JSON.stringify(softSkills));
+            
+            // Show success message
+            showNotification('Soft skills saved successfully!', 'success');
+        }
+
+        // Reset soft skills form
+        function resetSoftSkills() {
+            if (confirm('Are you sure you want to reset all soft skills?')) {
+                // Clear all skill inputs
+                document.getElementById('communicationSkill').value = '';
+                document.getElementById('presentationSkill').value = '';
+                document.getElementById('writingSkill').value = '';
+                document.getElementById('teamworkSkill').value = '';
+                document.getElementById('leadershipSkill').value = '';
+                document.getElementById('problemSolvingSkill').value = '';
+                
+                showNotification('Soft skills reset successfully!', 'info');
+            }
+        }
+
+        // Show different sections
+        function showSection(sectionId, event) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        // Show different skill tabs
+        function showSkillTab(tabId) {
+            // Hide all skill tabs
+            document.querySelectorAll('.skill-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId + '-tab').classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.currentTarget.classList.add('active');
+        }
+
+        // Skills section functions
+        const defaultTechnicalSkills = ['Python', 'MySQL', 'Cloud Computing'];
+        const defaultSoftSkills = ['Communication', 'Teamwork', 'Adaptability'];
+        let customTechnicalSkills = [];
+        let customSoftSkills = [];
+        let projectCount = 1;
+
+        // Load skills - only show default skills
+        function loadSkills() {
+            renderSkills();
+            updateDeleteButtons();
+        }
+
+        let certificationCount = 0;
+
+        // Certification functions
+        function handleCertificationKeyPress(event) {
+            if (event.key === 'Enter') {
+                addCertification();
+            }
+        }
+
+        function addCertification() {
+            const input = document.getElementById('newCertificationTitle');
+            const certificationTitle = input.value.trim();
+            
+            if (!certificationTitle) {
+                showNotification('Please enter a certification name', 'error');
+                return;
+            }
+            
+            // Open certification modal instead of creating card directly
+            openCertificationModal(certificationTitle);
+            input.value = '';
+        }
+
+        function deleteCertification(certificationId) {
+            const certification = document.querySelector(`[data-certification-id="${certificationId}"]`);
+            if (certification) {
+                certification.remove();
+                showNotification('Certification deleted', 'info');
+            }
+        }
+
+        // Projects management functions
+        function handleProjectKeyPress(event) {
+            if (event.key === 'Enter') {
+                addProject();
+            }
+        }
+
+        function addProject() {
+            const input = document.getElementById('newProjectTitle');
+            const projectTitle = input.value.trim();
+            
+            if (!projectTitle) {
+                showNotification('Please enter a project title', 'error');
+                return;
+            }
+            
+            projectCount++;
+            const projectsGrid = document.getElementById('projectsGrid');
+            const newProject = document.createElement('div');
+            newProject.className = 'project-card';
+            newProject.setAttribute('data-project-id', projectCount);
+            
+            newProject.innerHTML = `
+                <div class="project-header">
+                    <h3>${projectTitle}</h3>
+                    <button class="delete-project-btn" onclick="deleteProject(${projectCount})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="project-content">
+                    <div class="form-group">
+                        <label>Tools Used</label>
+                        <input type="text" class="project-tools" placeholder="Enter tools used (comma separated)">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="project-description" placeholder="Enter project description" rows="3"></textarea>
+                    </div>
+                </div>
+            `;
+            
+            projectsGrid.appendChild(newProject);
+            input.value = '';
+            updateDeleteButtons();
+            showNotification('New project added!', 'success');
+        }
+
+        function deleteProject(projectId) {
+            const project = document.querySelector(`[data-project-id="${projectId}"]`);
+            const projects = document.querySelectorAll('.project-card');
+            
+            // Prevent deletion if it's the only project
+            if (projects.length <= 1) {
+                showNotification('Cannot delete project. At least one project is required!', 'error');
+                return;
+            }
+            
+            if (project) {
+                project.remove();
+                updateDeleteButtons();
+                showNotification('Project deleted', 'info');
+            }
+        }
+
+        function updateDeleteButtons() {
+            const projects = document.querySelectorAll('.project-card');
+            const deleteButtons = document.querySelectorAll('.delete-project-btn');
+            
+            // Show delete buttons only if there's more than 1 project
+            deleteButtons.forEach(button => {
+                button.style.display = projects.length > 1 ? 'flex' : 'none';
+            });
+        }
+
+        // Render skills to the page
+        function renderSkills() {
+            const technicalList = document.getElementById('technicalSkillsList');
+            const softList = document.getElementById('softSkillsList');
+            
+            // Show default skills with checkboxes
+            let technicalHTML = defaultTechnicalSkills.map(skill => 
+                `<span><input type="checkbox" id="tech-${skill}"> <label for="tech-${skill}">${skill}</label></span>`
+            ).join('');
+            
+            let softHTML = defaultSoftSkills.map(skill => 
+                `<span><input type="checkbox" id="soft-${skill}"> <label for="soft-${skill}">${skill}</label></span>`
+            ).join('');
+            
+            // Add custom skills with delete buttons
+            customTechnicalSkills.forEach(skill => {
+                technicalHTML += `<span><input type="checkbox" id="tech-${skill}" checked> <label for="tech-${skill}">${skill}</label> <i class="fas fa-times" onclick="removeCustomSkill('technical', '${skill}')" style="cursor:pointer;margin-left:8px;color:#888;"></i></span>`;
+            });
+            
+            customSoftSkills.forEach(skill => {
+                softHTML += `<span><input type="checkbox" id="soft-${skill}" checked> <label for="soft-${skill}">${skill}</label> <i class="fas fa-times" onclick="removeCustomSkill('soft', '${skill}')" style="cursor:pointer;margin-left:8px;color:#888;"></i></span>`;
+            });
+            
+            technicalList.innerHTML = technicalHTML;
+            softList.innerHTML = softHTML;
+        }
+
+        // Add new skill (session only)
+        function addSkill(type) {
+            const input = type === 'technical' ? 
+                document.getElementById('newTechnicalSkill') : 
+                document.getElementById('newSoftSkill');
+            
+            const skillName = input.value.trim();
+            
+            if (!skillName) {
+                showNotification('Please enter a skill name', 'error');
+                return;
+            }
+            
+            if (type === 'technical') {
+                if (!defaultTechnicalSkills.includes(skillName) && !customTechnicalSkills.includes(skillName)) {
+                    customTechnicalSkills.push(skillName);
+                } else {
+                    showNotification('Skill already exists', 'warning');
+                    return;
+                }
+            } else {
+                if (!defaultSoftSkills.includes(skillName) && !customSoftSkills.includes(skillName)) {
+                    customSoftSkills.push(skillName);
+                } else {
+                    showNotification('Skill already exists', 'warning');
+                    return;
+                }
+            }
+            
+            input.value = '';
+            renderSkills();
+            showNotification('Skill added successfully!', 'success');
+        }
+
+        // Remove custom skill (session only)
+        function removeCustomSkill(type, skillName) {
+            if (type === 'technical') {
+                customTechnicalSkills = customTechnicalSkills.filter(skill => skill !== skillName);
+            } else {
+                customSoftSkills = customSoftSkills.filter(skill => skill !== skillName);
+            }
+            
+            renderSkills();
+            showNotification('Custom skill removed', 'info');
+        }
+
+        // Submit all skills
+        function submitSkills() {
+            const allSkills = {
+                technical: defaultTechnicalSkills,
+                soft: defaultSoftSkills,
+                customTechnical: customTechnicalSkills,
+                customSoft: customSoftSkills,
+                submittedAt: new Date().toISOString()
+            };
+            
+            showNotification('Skills submitted successfully!', 'success');
+        }
+
+        // Add technical skill
+        function addTechnicalSkill() {
+            showNotification('Add Technical Skill feature coming soon!', 'info');
+        }
+
+        // Add soft skill
+        function addSoftSkill() {
+            showNotification('Add Soft Skill feature coming soon!', 'info');
+        }
+
+        // Add project
+        function addProject() {
+            showNotification('Add Project feature coming soon!', 'info');
+        }
+
+        // Toggle user menu
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // User menu functions
+        function viewProfile() {
+            const userData = JSON.parse(localStorage.getItem('userData')) || { name: 'User', email: 'user@example.com' };
+            document.getElementById('profileUsername').textContent = userData.name;
+            document.getElementById('profileEmail').textContent = userData.email;
+            document.getElementById('profileModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('userDropdown').classList.remove('active');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function viewSettings() {
+            document.getElementById('settingsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('userDropdown').classList.remove('active');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function saveSettings() {
+            showNotification('Settings saved successfully!', 'success');
+            closeSettingsModal();
+        }
+
+        function logout() {
+            // Clear all auth and user data
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userData');
+            localStorage.removeItem('studentInfo');
+            localStorage.removeItem('technicalSkills');
+            localStorage.removeItem('softSkills');
+            localStorage.removeItem('submittedSkills');
+            localStorage.removeItem('technicalSelectedSkills');
+            localStorage.removeItem('softSelectedSkills');
+            localStorage.removeItem('customSkills');
+            sessionStorage.clear();
+            
+            // Show logout message
+            showNotification('Logged out successfully!', 'info');
+            
+            // Redirect to home page
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenu && userDropdown && !userMenu.contains(event.target)) {
+                userDropdown.classList.remove('active');
+            }
+        });
+
+        // Show notification message
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Stay Updated Popup Function
+        function showStayUpdatedPopup() {
+            document.getElementById('stayUpdatedModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStayUpdatedModal() {
+            document.getElementById('stayUpdatedModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

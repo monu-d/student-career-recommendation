@@ -1,0 +1,541 @@
+/* Skills Section Styles */
+.skills-container {
+    background: #1e2433;
+    border: 1px solid #2d3648;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 24px;
+}
+
+.skills-tabs {
+    display: flex;
+    background: #1e2433;
+    border-bottom: 1px solid #2d3648;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #2d3648;
+}
+
+.tab-btn {
+    padding: 16px 24px;
+    background: none;
+    border: none;
+    color: #8696a0;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: #ffffff;
+    background: #2d3648;
+    border: 1px solid #ffffff;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 1px;
+}
+
+/* Skills Section Styles */
+.skills-container {
+    background: #1e2433;
+    border: 1px solid #2d3648;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.skill-category {
+    margin-bottom: 32px;
+}
+
+.skill-category h2 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.skill-category h2 i:first-child {
+    margin-right: 12px;
+    color: #ffffff;
+}
+
+.skill-category h2 i:last-child {
+    color: #666666;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.skill-category h2 i:last-child:hover {
+    color: #ffffff;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    min-height: 40px;
+    padding: 12px;
+    background: #0f1419;
+    border: 1px solid #2d3648;
+    border-radius: 8px;
+}
+
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #2d3648;
+    border: 1px solid #3d4658;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    background: #3d4658;
+    border-color: #ffffff;
+}
+
+.skill-tag input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: #ffffff;
+    cursor: pointer;
+}
+
+.skill-tag label {
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.skill-tag i {
+    cursor: pointer;
+    color: #888888;
+    transition: color 0.3s ease;
+    margin-left: 4px;
+}
+
+.skill-tag i:hover {
+    color: #e74c3c;
+}
+
+.add-skill-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.add-skill-form input {
+    flex: 1;
+    padding: 12px 16px;
+    background: #0f1419;
+    border: 1px solid #2d3648;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.add-skill-form input:focus {
+    outline: none;
+    border-color: #ffffff;
+    background: #0f1419;
+}
+
+.add-skill-form input::placeholder {
+    color: #666666;
+}
+
+.add-skill-form button {
+    width: 40px;
+    height: 40px;
+    background: #2d3648;
+    border: 1px solid #3d4658;
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.add-skill-form button:hover {
+    background: #3d4658;
+    border-color: #ffffff;
+}
+
+.submit-skills-btn {
+    width: 100%;
+    padding: 10px;
+    background: #2d3648;
+    border: 1px solid #3d4658;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 24px;
+}
+
+.submit-skills-btn:hover {
+    background: #3d4658;
+    border-color: #ffffff;
+}
+
+.tab-btn:hover {
+    color: #e9edef;
+    background: #2d3648;
+}
+
+.tab-btn i {
+    font-size: 16px;
+}
+
+.skill-tab-content {
+    display: none;
+    background: #1e2433;
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid #2d3648;
+}
+
+.skill-tab-content.active {
+    display: block;
+}
+
+.tab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #2d3648;
+    background: #1e2433;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+}
+
+.tab-header h2 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+/* Form Sections */
+.skill-tab .info-form {
+    padding: 24px;
+}
+
+.skill-tab .form-section {
+    margin-bottom: 30px;
+}
+
+.skill-tab .form-section h3 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.skill-tab .skills-input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.skill-tab .form-group {
+    margin-bottom: 20px;
+}
+
+.skill-tab .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.skill-tab .skill-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.skill-tab .skill-input-group input {
+    flex: 1;
+    padding: 10px;
+    background: #0f1419;
+    border: 1px solid #2d3648;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.skill-tab .skill-input-group input:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.skill-tab .skill-percent {
+    color: #cccccc;
+    font-weight: 600;
+    font-size: 1rem;
+    min-width: 30px;
+}
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+    padding: 24px;
+}
+
+.project-card {
+    background: #1e2433;
+    border: 1px solid #2d3648;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.project-title {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.project-description {
+    color: #cccccc;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tech-tag {
+    background: #2d3648;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.project-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.project-status.completed {
+    background: #2d3648;
+    color: #ffffff;
+}
+
+.project-status.in-progress {
+    background: #2d3648;
+    color: #f59e0b;
+}
+
+.project-status.planning {
+    background: #2d3648;
+    color: #8b5cf6;
+}
+
+/* Certifications Grid */
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+    padding: 24px;
+}
+
+.certification-card {
+    background: #1e2433;
+    border: 1px solid #2d3648;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.certification-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.cert-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+
+.cert-info h3 {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.cert-issuer {
+    color: #cccccc;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.cert-date {
+    color: #8696a0;
+    font-size: 0.85rem;
+}
+
+.cert-description {
+    color: #cccccc;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.cert-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.cert-link:hover {
+    color: #cccccc;
+    text-decoration: underline;
+}
+
+/* Certification Card Styles */
+.certification-card {
+    background: #1e2433;
+    border: 1px solid #2d3648;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+}
+
+.certification-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.cert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cert-header h4 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.delete-certification-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #333333;
+    border-radius: 6px;
+    color: #666666;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.delete-certification-btn:hover {
+    background: rgba(231, 76, 60, 0.15);
+    border-color: #e74c3c;
+    color: #e74c3c;
+    transform: scale(1.05);
+}
+
+.cert-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cert-content .form-group {
+    margin-bottom: 0;
+}
+
+.cert-issuer, .cert-date {
+    background: #0f1419;
+    border: 1px solid #2d3648;
+    border-radius: 8px;
+    padding: 10px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.cert-issuer:focus, .cert-date:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.cert-issuer::placeholder, .cert-date::placeholder {
+    color: #666666;
+}
+
+.cert-info {
+    background: #111111;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #cccccc;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
